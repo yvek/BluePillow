@@ -25,9 +25,7 @@ jobs:
     - name: Build with Gradle
       run: ./gradlew build
     - name: Build
-      uses: gradle/gradle-build-action@v2
-      with:
-        arguments: assembleInternalDebug -Pforce-default-variant
+      run: ./gradlew assembleDebug
     - name: Obtain debug apk
       if: always()
       run: cp $(find . -regex '.*outputs/apk/.*internal-debug.apk') pr-ddg-debug.apk
