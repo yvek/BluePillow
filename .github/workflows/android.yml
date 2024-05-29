@@ -24,3 +24,17 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew build
+    - name: Build
+      uses: gradle/gradle-build-action@v2
+      with:
+        arguments: assembleInternalDebug -Pforce-default-variant
+    - name: Obtain debug apk
+      if: always()
+      run: cp $(find . -regex '.*outputs/apk/.*internal-debug.apk') pr-ddg-debug.apk
+
+    - name: Upload debug apk
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: pr-ddg-debug
+        path: pr-ddg-debug.apk
