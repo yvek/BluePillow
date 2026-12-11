@@ -4,18 +4,15 @@ import android.annotation.SuppressLint
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.lifecycle.LifecycleOwner
-import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.RecyclerView
 import com.mobile.bluepillow.databinding.WorldItemBinding
+import kotlinx.coroutines.flow.StateFlow
 
 @SuppressLint("NotifyDataSetChanged")
-class WorldAdapter(private val worlds: LiveData<List<String>>, lifecycleOwner: LifecycleOwner) : RecyclerView.Adapter<WorldAdapter.WorldViewHolder>() {
+class WorldAdapter(private val worlds: StateFlow<List<String>>, block: () -> Unit) : RecyclerView.Adapter<WorldAdapter.WorldViewHolder>() {
 
     init {
-        worlds.observe(lifecycleOwner){
-            notifyDataSetChanged()
-        }
+        block()
     }
 
     private val TAG = "WorldAdapter"

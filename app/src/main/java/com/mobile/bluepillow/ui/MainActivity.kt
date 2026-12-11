@@ -3,10 +3,14 @@ package com.mobile.bluepillow.ui
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.mobile.bluepillow.databinding.ActivityMainBinding
 import com.mobile.bluepillow.ui.base.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity() {
@@ -21,9 +25,15 @@ class MainActivity : BaseActivity() {
         binding.apply {
             lifecycleOwner = this@MainActivity // for observable fields
             vm = viewModel
-            adapter = WorldAdapter(viewModel.exposeList,this@MainActivity)
+            adapter = WorldAdapter(viewModel.list, {
+                lifecycleScope.launch {
+                    repeatOnLifecycle(Lifecycle.State.STARTED) {
+                        viewModel.list.collect {
+                            adapter?.notifyDataSetChanged()
+                        }
+                    }
+                }
+            })
         }
-
-
     }
 }

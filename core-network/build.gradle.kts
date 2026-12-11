@@ -17,8 +17,8 @@ android {
 }
 
 dependencies {
-    implementation ("com.google.dagger:hilt-android:2.44")
-    kapt("com.google.dagger:hilt-compiler:2.44")
+    implementation("com.google.dagger:hilt-android:2.51.1")
+    kapt("com.google.dagger:hilt-compiler:2.51.1")
     implementation("com.github.skydoves:sandwich-retrofit:2.0.5")
 
     implementation("com.google.code.gson:gson:2.9.0")
